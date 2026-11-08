@@ -90,6 +90,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var minusButtonMaestrosInstrument: Button
     private lateinit var plusButtonMaestrosInstrument: Button
 
+    private lateinit var countPrimevalMistletoe: TextView
+    private lateinit var minusButtonPrimevalMistletoe: Button
+    private lateinit var plusButtonPrimevalMistletoe: Button
+
     private lateinit var countOccultPendant: TextView
     private lateinit var minusButtonOccultPendant: Button
     private lateinit var plusButtonOccultPendant: Button
@@ -97,6 +101,14 @@ class MainActivity : AppCompatActivity() {
     private lateinit var countMoonlitChain: TextView
     private lateinit var minusButtonMoonlitChain: Button
     private lateinit var plusButtonMoonlitChain: Button
+
+    private lateinit var countDiplomatsBadge: TextView
+    private lateinit var minusButtonDiplomatsBadge: Button
+    private lateinit var plusButtonDiplomatsBadge: Button
+
+    private lateinit var countObsidianGoggles: TextView
+    private lateinit var minusButtonObsidianGoggles: Button
+    private lateinit var plusButtonObsidianGoggles: Button
 
     private lateinit var NewDayButton: Button
     private lateinit var SaveButton: Button
@@ -118,8 +130,11 @@ class MainActivity : AppCompatActivity() {
         "countCommonIngredients" to countCommonIngredients,
         "countSpecialIngredients" to countSpecialIngredients,
         "countMaestrosInstrument" to countMaestrosInstrument,
+        "countPrimevalMistletoe" to countPrimevalMistletoe,
         "countOccultPendant" to countOccultPendant,
-        "countMoonlitChain" to countMoonlitChain
+        "countMoonlitChain" to countMoonlitChain,
+        "countDiplomatsBadge" to countDiplomatsBadge,
+        "countObsidianGoggles" to countObsidianGoggles
     )
 
     private fun saveProgramm(context: Context) {
@@ -247,6 +262,10 @@ class MainActivity : AppCompatActivity() {
         minusButtonMaestrosInstrument = findViewById(R.id.minusButtonMaestrosInstrument)
         plusButtonMaestrosInstrument = findViewById(R.id.plusButtonMaestrosInstrument)
 
+        countPrimevalMistletoe = findViewById(R.id.countPrimevalMistletoe)
+        minusButtonPrimevalMistletoe = findViewById(R.id.minusButtonPrimevalMistletoe)
+        plusButtonPrimevalMistletoe = findViewById(R.id.plusButtonPrimevalMistletoe)
+
         countOccultPendant = findViewById(R.id.countOccultPendant)
         minusButtonOccultPendant = findViewById(R.id.minusButtonOccultPendant)
         plusButtonOccultPendant = findViewById(R.id.plusButtonOccultPendant)
@@ -254,6 +273,14 @@ class MainActivity : AppCompatActivity() {
         countMoonlitChain = findViewById(R.id.countMoonlitChain)
         minusButtonMoonlitChain = findViewById(R.id.minusButtonMoonlitChain)
         plusButtonMoonlitChain = findViewById(R.id.plusButtonMoonlitChain)
+
+        countDiplomatsBadge = findViewById(R.id.countDiplomatsBadge)
+        minusButtonDiplomatsBadge = findViewById(R.id.minusButtonDiplomatsBadge)
+        plusButtonDiplomatsBadge = findViewById(R.id.plusButtonDiplomatsBadge)
+
+        countObsidianGoggles = findViewById(R.id.countObsidianGoggles)
+        minusButtonObsidianGoggles = findViewById(R.id.minusButtonObsidianGoggles)
+        plusButtonObsidianGoggles = findViewById(R.id.plusButtonObsidianGoggles)
 
         NewDayButton = findViewById(R.id.NewDayButton)
         SaveButton = findViewById(R.id.SaveButton)
@@ -480,6 +507,17 @@ class MainActivity : AppCompatActivity() {
             plusButtonHandle(countMaestrosInstrument, 1, max=1)
         }
 
+        // Первобытная омела
+        if (countPrimevalMistletoe?.text.toString() == "")
+            countPrimevalMistletoe?.setText(1.toString())
+
+        minusButtonPrimevalMistletoe.setOnClickListener {
+            minusButtonHandle(countPrimevalMistletoe, 1)
+        }
+        plusButtonPrimevalMistletoe.setOnClickListener {
+            plusButtonHandle(countPrimevalMistletoe, 1, max=1)
+        }
+
         // Оккультный кулон
         if (countOccultPendant?.text.toString() == "")
             countOccultPendant?.setText(1.toString())
@@ -502,6 +540,28 @@ class MainActivity : AppCompatActivity() {
             plusButtonHandle(countMoonlitChain, 1, max=1)
         }
 
+        // Знак дипломата
+        if (countDiplomatsBadge?.text.toString() == "")
+            countDiplomatsBadge?.setText(1.toString())
+
+        minusButtonDiplomatsBadge.setOnClickListener {
+            minusButtonHandle(countDiplomatsBadge, 1)
+        }
+        plusButtonDiplomatsBadge.setOnClickListener {
+            plusButtonHandle(countDiplomatsBadge, 1, max=1)
+        }
+
+        // Очки из обсидиана
+        if (countObsidianGoggles?.text.toString() == "")
+            countObsidianGoggles?.setText(1.toString())
+
+        minusButtonObsidianGoggles.setOnClickListener {
+            minusButtonHandle(countObsidianGoggles, 1)
+        }
+        plusButtonObsidianGoggles.setOnClickListener {
+            plusButtonHandle(countObsidianGoggles, 1, max=1)
+        }
+
         // Кнопка "Новый день"
         NewDayButton.setOnClickListener {
             // Хиты
@@ -522,8 +582,11 @@ class MainActivity : AppCompatActivity() {
                 countFicusFruits?.setText(MAX_FICUS_FRUITS.toString())
             // Восстанавливающиеся расходники
             countMaestrosInstrument?.setText(1.toString())
+            countPrimevalMistletoe?.setText(1.toString())
             countOccultPendant?.setText(1.toString())
             countMoonlitChain?.setText(1.toString())
+            countDiplomatsBadge?.setText(1.toString())
+            countObsidianGoggles?.setText(1.toString())
         }
 
         //Кнопка "Сохранить"
