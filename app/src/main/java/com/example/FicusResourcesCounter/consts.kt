@@ -9,5 +9,6 @@ const val MAX_SPELL_III_COUNT: Int = 3
 const val MAX_SPELL_IV_COUNT: Int = 3
 const val MAX_SPELL_V_COUNT: Int = 3
 const val MAX_SPELL_VI_COUNT: Int = 3
+const val MAX_SPELL_VII_COUNT: Int = 2
 const val MAX_FOCAL_SPELL_COUNT: Int = 1
 const val MAX_FICUS_FRUITS: Int = 10

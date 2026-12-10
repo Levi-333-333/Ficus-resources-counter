@@ -62,6 +62,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var minusButtonSpellVI: Button
     private lateinit var plusButtonSpellVI: Button
 
+    private lateinit var countSpellVII: TextView
+    private lateinit var minusButtonSpellVII: Button
+    private lateinit var plusButtonSpellVII: Button
+
     private lateinit var countFocalSpell: TextView
     private lateinit var minusButtonFocalSpell: Button
     private lateinit var plusButtonFocalSpell: Button
@@ -98,9 +102,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var minusButtonOccultPendant: Button
     private lateinit var plusButtonOccultPendant: Button
 
-    private lateinit var countMoonlitChain: TextView
-    private lateinit var minusButtonMoonlitChain: Button
-    private lateinit var plusButtonMoonlitChain: Button
+    private lateinit var countTalesInTimber: TextView
+    private lateinit var minusButtonTalesInTimber: Button
+    private lateinit var plusButtonTalesInTimber: Button
 
     private lateinit var countDiplomatsBadge: TextView
     private lateinit var minusButtonDiplomatsBadge: Button
@@ -125,6 +129,7 @@ class MainActivity : AppCompatActivity() {
         "countSpellIV" to countSpellIV,
         "countSpellV" to countSpellV,
         "countSpellVI" to countSpellVI,
+        "countSpellVII" to countSpellVII,
         "countFocalSpell" to countFocalSpell,
         "countFicusFruits" to countFicusFruits,
         "countCommonIngredients" to countCommonIngredients,
@@ -132,7 +137,7 @@ class MainActivity : AppCompatActivity() {
         "countMaestrosInstrument" to countMaestrosInstrument,
         "countPrimevalMistletoe" to countPrimevalMistletoe,
         "countOccultPendant" to countOccultPendant,
-        "countMoonlitChain" to countMoonlitChain,
+        "countTalesInTimber" to countTalesInTimber,
         "countDiplomatsBadge" to countDiplomatsBadge,
         "countObsidianGoggles" to countObsidianGoggles
     )
@@ -234,6 +239,10 @@ class MainActivity : AppCompatActivity() {
         minusButtonSpellVI = findViewById(R.id.minusButtonSpellVI)
         plusButtonSpellVI = findViewById(R.id.plusButtonSpellVI)
 
+        countSpellVII = findViewById(R.id.countSpellVII)
+        minusButtonSpellVII = findViewById(R.id.minusButtonSpellVII)
+        plusButtonSpellVII = findViewById(R.id.plusButtonSpellVII)
+
         countFocalSpell = findViewById(R.id.countFocalSpell)
         minusButtonFocalSpell = findViewById(R.id.minusButtonFocalSpell)
         plusButtonFocalSpell = findViewById(R.id.plusButtonFocalSpell)
@@ -270,9 +279,9 @@ class MainActivity : AppCompatActivity() {
         minusButtonOccultPendant = findViewById(R.id.minusButtonOccultPendant)
         plusButtonOccultPendant = findViewById(R.id.plusButtonOccultPendant)
 
-        countMoonlitChain = findViewById(R.id.countMoonlitChain)
-        minusButtonMoonlitChain = findViewById(R.id.minusButtonMoonlitChain)
-        plusButtonMoonlitChain = findViewById(R.id.plusButtonMoonlitChain)
+        countTalesInTimber = findViewById(R.id.countTalesInTimber)
+        minusButtonTalesInTimber = findViewById(R.id.minusButtonTalesInTimber)
+        plusButtonTalesInTimber = findViewById(R.id.plusButtonTalesInTimber)
 
         countDiplomatsBadge = findViewById(R.id.countDiplomatsBadge)
         minusButtonDiplomatsBadge = findViewById(R.id.minusButtonDiplomatsBadge)
@@ -426,6 +435,17 @@ class MainActivity : AppCompatActivity() {
             plusButtonHandle(countSpellVI, 1, max=MAX_SPELL_VI_COUNT)
         }
 
+        // Ячейки седьмого уровня
+        if (countSpellVII?.text.toString() == "")
+            countSpellVII?.setText(MAX_SPELL_VII_COUNT.toString())
+
+        minusButtonSpellVII.setOnClickListener {
+            minusButtonHandle(countSpellVII, 1)
+        }
+        plusButtonSpellVII.setOnClickListener {
+            plusButtonHandle(countSpellVII, 1, max=MAX_SPELL_VII_COUNT)
+        }
+
         // Ячейки фокальных заклинаний
         if (countFocalSpell?.text.toString() == "")
             countFocalSpell?.setText(MAX_FOCAL_SPELL_COUNT.toString())
@@ -530,14 +550,14 @@ class MainActivity : AppCompatActivity() {
         }
 
         //Лунная кольчужная рубаха
-        if (countMoonlitChain?.text.toString() == "")
-            countMoonlitChain?.setText(1.toString())
+        if (countTalesInTimber?.text.toString() == "")
+            countTalesInTimber?.setText(1.toString())
 
-        minusButtonMoonlitChain.setOnClickListener {
-            minusButtonHandle(countMoonlitChain, 1)
+        minusButtonTalesInTimber.setOnClickListener {
+            minusButtonHandle(countTalesInTimber, 1)
         }
-        plusButtonMoonlitChain.setOnClickListener {
-            plusButtonHandle(countMoonlitChain, 1, max=1)
+        plusButtonTalesInTimber.setOnClickListener {
+            plusButtonHandle(countTalesInTimber, 1, max=1)
         }
 
         // Знак дипломата
@@ -575,6 +595,7 @@ class MainActivity : AppCompatActivity() {
             countSpellIV?.setText(MAX_SPELL_IV_COUNT.toString())
             countSpellV?.setText(MAX_SPELL_V_COUNT.toString())
             countSpellVI?.setText(MAX_SPELL_VI_COUNT.toString())
+            countSpellVII?.setText(MAX_SPELL_VII_COUNT.toString())
             countFocalSpell?.setText(MAX_FOCAL_SPELL_COUNT.toString())
             // Фрукты
             countFicusFruits?.setText((countFicusFruits.text.toString().toInt() + 1).toString())
@@ -584,7 +605,7 @@ class MainActivity : AppCompatActivity() {
             countMaestrosInstrument?.setText(1.toString())
             countPrimevalMistletoe?.setText(1.toString())
             countOccultPendant?.setText(1.toString())
-            countMoonlitChain?.setText(1.toString())
+            countTalesInTimber?.setText(1.toString())
             countDiplomatsBadge?.setText(1.toString())
             countObsidianGoggles?.setText(1.toString())
         }
